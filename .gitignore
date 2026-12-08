@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# données et sorties : ne jamais pousser les données OTTO (plusieurs Go) ni les soumissions
+data/
+output/
+*.parquet
+*.jsonl
+submission*.csv
+resultats.json
