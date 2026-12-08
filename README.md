@@ -19,36 +19,16 @@ La métrique d'évaluation est le **Recall@20 pondéré** :
 
 `0.10 × R_clicks + 0.30 × R_carts + 0.60 × R_orders`
 
-## Approche méthodologique
-
-L'approche repose sur deux étapes : **génération de candidats et re-classement (Candidate Generation + Reranking)**.
-
-1. **Génération de candidats :** utilisation de quatre matrices de co-visitation (`clicks`, `carts_orders`, `buy2buy` et `click2buy`) pour identifier les produits potentiellement pertinents.
-2. **Extraction des caractéristiques :** calcul de caractéristiques liées à la récence, au type d'action, à la co-visitation, à la popularité et au rang des heuristiques.
-3. **Re-classement :** utilisation de modèles XGBoost GPU ou LightGBM CPU pour améliorer le classement des candidats.
-4. **Validation :** le re-classement est conservé pour chaque objectif uniquement s'il améliore les performances de l'approche heuristique sur un jeu de validation indépendant.
-
-Pour plus de détails, consulter [la méthodologie du projet](docs/methodologie.md).
-
 ## Résultats Kaggle
 
 | Version | Public Score | Private Score |
 |---|---:|---:|
 | v2 – Co-visitation + Re-ranking | 0.57832 | 0.57758 |
+| v3 – Version finale | **0.58689** | **0.58699** |
 
-La version v3, intégrée dans ce dépôt, apporte plusieurs améliorations :
+### Capture du résultat Kaggle
 
-- Ajout d'une quatrième matrice `click2buy`.
-- Utilisation de 60 voisins par session.
-- Ajout du rang de l'heuristique.
-- Intégration de statistiques globales sur les produits.
-- Validation sur 450 000 sessions.
-
-## Score et résultat visuel
-
-Le résultat obtenu est présenté ci-dessous :
-
-![Résultat Kaggle – Score](docs/Score_scren.png)
+![Kaggle Submission Score](docs/Score_scren.png)
 
 ## Structure du projet
 
