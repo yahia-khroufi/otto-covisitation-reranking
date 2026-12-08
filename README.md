@@ -1,81 +1,127 @@
-<<<<<<< HEAD
+
 # OTTO – Multi-Objective Recommender System
 
-Projet du module **Web Mining & LLMs** (Pr. El Habib Nfaoui) – FSDM, Université Sidi Mohamed Ben Abdellah.
-Auteur : **Yahia Khroufi**.
+Projet réalisé dans le cadre du module **Web Mining & LLMs**, encadré par **Pr. El Habib Nfaoui**, à la Faculté des Sciences Dhar El Mahraz (FSDM), Université Sidi Mohamed Ben Abdellah.
 
-Compétition Kaggle [OTTO – Multi-Objective Recommender System](https://www.kaggle.com/competitions/otto-recommender-system) :
-pour chaque session, prédire 20 produits pour `clicks`, `carts` et `orders`.
-Métrique : `0.10 · R_clicks + 0.30 · R_carts + 0.60 · R_orders` (Recall@20).
+**Auteur : Yahia Khroufi**
 
-## Approche
+## Présentation du projet
 
-**Génération de candidats + re-classement** :
+Ce projet participe à la compétition Kaggle [OTTO – Multi-Objective Recommender System](https://www.kaggle.com/competitions/otto-recommender-system).
 
-1. 4 matrices de co-visitation (`clicks`, `carts_orders`, `buy2buy`, `click2buy`) fournissent les candidats.
-2. Un modèle de classement par objectif (**XGBoost GPU**, ou LightGBM CPU) les ordonne à partir de caractéristiques (récence, type d'action, co-visitation, popularité, rang de l'heuristique).
-3. Le re-classement n'est gardé, objectif par objectif, **que s'il bat l'heuristique** sur une moitié de validation jamais vue.
+L'objectif est de prédire, pour chaque session utilisateur, les 20 produits les plus susceptibles de générer trois types d'interactions :
 
-Détails : [`docs/methodologie.md`](docs/methodologie.md).
+- `clicks` : clics sur les produits.
+- `carts` : ajouts au panier.
+- `orders` : achats.
+
+La métrique d'évaluation est le **Recall@20 pondéré** :
+
+`0.10 × R_clicks + 0.30 × R_carts + 0.60 × R_orders`
+
+## Approche méthodologique
+
+L'approche repose sur deux étapes : **génération de candidats et re-classement (Candidate Generation + Reranking)**.
+
+1. **Génération de candidats :** utilisation de quatre matrices de co-visitation (`clicks`, `carts_orders`, `buy2buy` et `click2buy`) pour identifier les produits potentiellement pertinents.
+2. **Extraction des caractéristiques :** calcul de caractéristiques liées à la récence, au type d'action, à la co-visitation, à la popularité et au rang des heuristiques.
+3. **Re-classement :** utilisation de modèles XGBoost GPU ou LightGBM CPU pour améliorer le classement des candidats.
+4. **Validation :** le re-classement est conservé pour chaque objectif uniquement s'il améliore les performances de l'approche heuristique sur un jeu de validation indépendant.
+
+Pour plus de détails, consulter [la méthodologie du projet](docs/methodologie.md).
 
 ## Résultats Kaggle
 
-| Version | Public | Private |
-|---|---|---|
-| v2 (co-visitation + re-classement) | 0,57832 | 0,57758 |
+| Version | Public Score | Private Score |
+|---|---:|---:|
+| v2 – Co-visitation + Re-ranking | 0.57832 | 0.57758 |
 
-La v3 (4ᵉ matrice *click → achat*, 60 voisins par session, rang de l'heuristique, statistiques globales des produits, 450 000 sessions de validation) est celle de ce dépôt.
+La version v3, intégrée dans ce dépôt, apporte plusieurs améliorations :
 
-## Structure
+- Ajout d'une quatrième matrice `click2buy`.
+- Utilisation de 60 voisins par session.
+- Ajout du rang de l'heuristique.
+- Intégration de statistiques globales sur les produits.
+- Validation sur 450 000 sessions.
 
-```
+## Score et résultat visuel
+
+Le résultat obtenu est présenté ci-dessous :
+
+![Résultat Kaggle – Score](docs/Score_scren.png)
+
+## Structure du projet
+
+```text
 .
-├── OTTO_Kaggle_Yahia_Khroufi.ipynb   # notebook complet (à lancer sur Kaggle)
-├── src/                              # même code, découpé en modules
-│   ├── config.py                     # constantes, chemins, détection GPU
-│   ├── data.py                       # jsonl -> parquet, chargement
-│   ├── validation.py                 # validation locale + Recall@20
-│   ├── covisit.py                    # matrices de co-visitation
-│   ├── heuristic.py                  # méthode heuristique (v1)
-│   ├── features.py                   # candidats + caractéristiques
-│   ├── ranker.py                     # XGBoost GPU / LightGBM CPU
-│   ├── pipeline.py                   # pipeline complet
-│   └── run.py                        # point d'entrée
-├── docs/methodologie.md
+├── OTTO_Kaggle_Yahia_Khroufi.ipynb
+├── src/
+│   ├── config.py
+│   ├── data.py
+│   ├── validation.py
+│   ├── covisit.py
+│   ├── heuristic.py
+│   ├── features.py
+│   ├── ranker.py
+│   ├── pipeline.py
+│   └── run.py
+├── docs/
+│   ├── methodologie.md
+│   └── Score_scren.png
 ├── requirements.txt
 └── README.md
 ```
 
-## Exécution
+## Installation et exécution
 
 ### Sur Kaggle (recommandé)
 
 1. Importer `OTTO_Kaggle_Yahia_Khroufi.ipynb`.
-2. *Add Input → Competitions → OTTO* (après *Join Competition*). Optionnel : ajouter le dataset `otto-full-optimized-memory-footprint` (déjà en parquet, plus rapide).
-3. **Accelerator = GPU T4 x2**, **Internet = On**.
-4. Régler `QUOTA_GPU_H` (cellule 1) sur les heures GPU restantes : le notebook s'arrête 30 min avant.
-5. *Run All*, puis soumettre `/kaggle/working/submission.csv`.
+2. Ajouter la compétition OTTO depuis **Add Input → Competitions → OTTO** (après avoir rejoint la compétition).
+3. Activer **GPU T4 x2** et **Internet = On**.
+4. Configurer `QUOTA_GPU_H` selon les heures GPU disponibles.
+5. Exécuter toutes les cellules avec **Run All**.
+6. Récupérer le fichier `submission.csv` dans `/kaggle/working/` et le soumettre sur Kaggle.
 
 ### En local
 
+Installer les dépendances :
+
 ```bash
 pip install -r requirements.txt
-export OTTO_DATA_DIR=/chemin/vers/otto      # contient train.jsonl et test.jsonl
-export OTTO_WORK=./output
-python -m src.run                           # test rapide (2 %) puis calcul complet
 ```
 
-Options : `--no-smoke` (saute le test rapide), `--no-rerank` (heuristique seule), `--n-valid N` (sessions de validation).
-Les données OTTO pèsent plusieurs Go et le calcul complet demande beaucoup de mémoire : prévoir une machine adaptée.
+Configurer les chemins des données :
 
-## Fichiers produits
+```bash
+export OTTO_DATA_DIR=/chemin/vers/otto
+export OTTO_WORK=./output
+```
 
-| Fichier | Contenu |
+Lancer le pipeline :
+
+```bash
+python -m src.run
+```
+
+Options disponibles :
+
+- `--no-smoke` : désactiver le test rapide.
+- `--no-rerank` : utiliser uniquement l'approche heuristique.
+- `--n-valid N` : définir le nombre de sessions utilisées pour la validation.
+
+**Remarque :** les données OTTO représentent plusieurs Go. Le traitement complet nécessite une machine disposant de suffisamment de mémoire et de ressources de calcul.
+
+## Fichiers générés
+
+| Fichier | Description |
 |---|---|
-| `submission.csv` | soumission finale (à envoyer sur Kaggle) |
-| `submission_heuristique.csv` | soumission de sécurité (v1), écrite avant le re-classement |
-| `submission_reclassement.csv` | soumission re-classée |
-| `resultats.json` | scores de validation, méthode choisie par objectif, temps |
-=======
-# otto-covisitation-reranking
->>>>>>> origin/main
+| `submission.csv` | Soumission finale pour Kaggle. |
+| `submission_heuristique.csv` | Soumission de référence basée sur l'heuristique. |
+| `submission_reclassement.csv` | Soumission issue du re-classement. |
+| `resultats.json` | Scores de validation, méthode sélectionnée par objectif et temps d'exécution. |
+
+---
+
+**Projet académique – Web Mining & LLMs**  
+FSDM – Université Sidi Mohamed Ben Abdellah
