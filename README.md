@@ -3,8 +3,6 @@
 
 Projet réalisé dans le cadre du module **Web Mining & LLMs**, encadré par **Pr. El Habib Nfaoui**, à la Faculté des Sciences Dhar El Mahraz (FSDM), Université Sidi Mohamed Ben Abdellah.
 
-**Auteur : Yahia Khroufi**
-
 ## Présentation du projet
 
 Ce projet participe à la compétition Kaggle [OTTO – Multi-Objective Recommender System](https://www.kaggle.com/competitions/otto-recommender-system).
@@ -14,6 +12,11 @@ L'objectif est de prédire, pour chaque session utilisateur, les 20 produits les
 - `clicks` : clics sur les produits.
 - `carts` : ajouts au panier.
 - `orders` : achats.
+
+### Capture du résultat Kaggle
+
+![Kaggle Submission Score](docs/Score_scren.png)
+
 
 La métrique d'évaluation est le **Recall@20 pondéré** :
 
@@ -25,10 +28,6 @@ La métrique d'évaluation est le **Recall@20 pondéré** :
 |---|---:|---:|
 | v2 – Co-visitation + Re-ranking | 0.57832 | 0.57758 |
 | v3 – Version finale | **0.58689** | **0.58699** |
-
-### Capture du résultat Kaggle
-
-![Kaggle Submission Score](docs/Score_scren.png)
 
 ## Structure du projet
 
