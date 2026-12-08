@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # OTTO – Multi-Objective Recommender System
 
 Projet du module **Web Mining & LLMs** (Pr. El Habib Nfaoui) – FSDM, Université Sidi Mohamed Ben Abdellah.
@@ -75,3 +76,6 @@ Les données OTTO pèsent plusieurs Go et le calcul complet demande beaucoup de 
 | `submission_heuristique.csv` | soumission de sécurité (v1), écrite avant le re-classement |
 | `submission_reclassement.csv` | soumission re-classée |
 | `resultats.json` | scores de validation, méthode choisie par objectif, temps |
+=======
+# otto-covisitation-reranking
+>>>>>>> origin/main
