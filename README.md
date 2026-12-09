@@ -18,10 +18,6 @@ L'objectif est de prédire, pour chaque session utilisateur, les 20 produits les
 ![Kaggle Submission Score](docs/Score_scren.png)
 
 
-La métrique d'évaluation est le **Recall@20 pondéré** :
-
-`0.10 × R_clicks + 0.30 × R_carts + 0.60 × R_orders`
-
 ## Résultats Kaggle
 
 | Version | Public Score | Private Score |
