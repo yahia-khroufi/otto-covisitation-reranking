@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://youtu.be/pwCp96ZiOHc" target="_blank">
+    <img src="https://img.youtube.com/vi/pwCp96ZiOHc/hqdefault.jpg"
+         alt="Miniature vidéo YouTube OTTO"
+         width="240">
+  </a>
+  <br>
+  <a href="https://youtu.be/pwCp96ZiOHc">▶ Regarder la vidéo de présentation</a>
+</p>
 
 # OTTO – Multi-Objective Recommender System
 
@@ -16,7 +25,6 @@ L'objectif est de prédire, pour chaque session utilisateur, les 20 produits les
 ### Capture du résultat Kaggle
 
 ![Kaggle Submission Score](docs/Score_scren.png)
-
 
 ## Résultats Kaggle
 
@@ -45,58 +53,3 @@ L'objectif est de prédire, pour chaque session utilisateur, les 20 produits les
 │   └── Score_scren.png
 ├── requirements.txt
 └── README.md
-```
-
-## Installation et exécution
-
-### Sur Kaggle (recommandé)
-
-1. Importer `OTTO_Kaggle_Yahia_Khroufi.ipynb`.
-2. Ajouter la compétition OTTO depuis **Add Input → Competitions → OTTO** (après avoir rejoint la compétition).
-3. Activer **GPU T4 x2** et **Internet = On**.
-4. Configurer `QUOTA_GPU_H` selon les heures GPU disponibles.
-5. Exécuter toutes les cellules avec **Run All**.
-6. Récupérer le fichier `submission.csv` dans `/kaggle/working/` et le soumettre sur Kaggle.
-
-### En local
-
-Installer les dépendances :
-
-```bash
-pip install -r requirements.txt
-```
-
-Configurer les chemins des données :
-
-```bash
-export OTTO_DATA_DIR=/chemin/vers/otto
-export OTTO_WORK=./output
-```
-
-Lancer le pipeline :
-
-```bash
-python -m src.run
-```
-
-Options disponibles :
-
-- `--no-smoke` : désactiver le test rapide.
-- `--no-rerank` : utiliser uniquement l'approche heuristique.
-- `--n-valid N` : définir le nombre de sessions utilisées pour la validation.
-
-**Remarque :** les données OTTO représentent plusieurs Go. Le traitement complet nécessite une machine disposant de suffisamment de mémoire et de ressources de calcul.
-
-## Fichiers générés
-
-| Fichier | Description |
-|---|---|
-| `submission.csv` | Soumission finale pour Kaggle. |
-| `submission_heuristique.csv` | Soumission de référence basée sur l'heuristique. |
-| `submission_reclassement.csv` | Soumission issue du re-classement. |
-| `resultats.json` | Scores de validation, méthode sélectionnée par objectif et temps d'exécution. |
-
----
-
-**Projet académique – Web Mining & LLMs**  
-FSDM – Université Sidi Mohamed Ben Abdellah
